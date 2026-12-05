@@ -21,6 +21,7 @@ REQUIRED_ROUTES = {
     "/camel-toe/",
     "/camel-toe/meaning/",
     "/camel-toe/leggings/",
+    "/camel-toe/swimwear/",
 }
 CAMELA_ID = f"{ORIGIN}/#camela"
 WEBSITE_ID = f"{ORIGIN}/#website"

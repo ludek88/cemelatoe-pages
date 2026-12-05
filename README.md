@@ -25,6 +25,7 @@ request only when the user explicitly requests one.
 - `site/camel-toe/index.html` - body-positive topic hub.
 - `site/camel-toe/meaning/index.html` - definition and respectful-language guide.
 - `site/camel-toe/leggings/index.html` - leggings construction and fit guide.
+- `site/camel-toe/swimwear/index.html` - swimsuit and bikini fit guide.
 - `site/privacy.html` - privacy page kept for Meta/app review and direct links.
 - `site/data-deletion.html` - data deletion page kept for Meta/app review.
 - `site/404.html` - real not-found page with `noindex`.

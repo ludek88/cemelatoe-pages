@@ -1,6 +1,6 @@
 # Camela Toe SEO Goal and Operating Plan
 
-Last updated: 2026-11-28
+Last updated: 2026-12-05
 
 ## North-star goal
 
@@ -42,7 +42,9 @@ later reviews. It is not evidence that a content change will produce it.
   `https://camelatoe.com/#camela`), `Article` (publisher is that same Person;
   the author stays Camela Toe Editorial), `BreadcrumbList`, and appropriate
   FAQ structured data.
-- A topic hub plus two independently useful supporting guides.
+- A topic hub plus three independently useful supporting guides. The
+  swimwear guide was added on 2026-12-05. Meaning, leggings, and swimwear
+  each answer a different question.
 - Descriptive internal links between the creator profile, topic hub, definition,
   and leggings guide.
 - A 1200×630 social-sharing image. Other pages may use a different preview
@@ -268,6 +270,52 @@ deployment, request indexing for the homepage and the three guides so Google
 can recrawl the entity markup. Do not rewrite the measured titles or meta
 descriptions in that request.
 
+## December 5, 2026 swimwear guide
+
+Search Console for November 6–December 3, 2026 showed 8 clicks, 536
+impressions, and an average position of 33.2. `/camel-toe/leggings/` was the
+best performer: 75 impressions, average position 7.8, and 2 clicks. Query
+rows included “cameltoe leggings” at position 8.9 and “camel toe leggings”
+at 9.6. `/camel-toe/meaning/` stayed near position 51, with 280 impressions.
+The hub `/camel-toe/` had 76 impressions at position 31.5. “bikini cameltoe
+wikipedia” had 6 impressions at position 21.8 and was served by the hub.
+There was no dedicated swimwear URL. Garment-specific practical guides are
+what this site has earned clicks for, so this run added one swimwear article
+instead of rewriting the measured meaning title again.
+
+What changed, and why:
+
+- `/camel-toe/swimwear/` is a fit guide, “Camel toe in swimwear and bikinis.”
+  It explains why the outline shows in a swimsuit or bikini bottom, what to
+  check when buying, small adjustments, how a one-piece differs from a bikini
+  and from board shorts or a swim skirt, and how chlorine and salt water age
+  a lining. The visible FAQ matches the FAQPage data. The Article publisher
+  is the same Person `#camela`, with the same `sameAs` list. No ranking is
+  claimed.
+- The only new image is an SVG flat lay of a bikini bottom. Labels mark the
+  rise, a side tie, the front seam, the front lining and gusset, and a leg
+  opening. It is a garment diagram. The social preview reuses the existing
+  first-party card, `camela-social-card.png`, so this page does not add a
+  photograph.
+- The hub’s swimwear checklist is now a short pointer to that guide, so the
+  same buying notes are not published twice. The hub still owns jeans,
+  one-piece performance clothes, and the clothing overview. Its
+  `dateModified` and sitemap `lastmod` are 2026-12-05. The hub title and
+  meta description are unchanged.
+- The homepage about note, guide links, and footer link to the new URL.
+  Homepage title and meta description are unchanged. Sitemap `lastmod` for
+  the homepage is 2026-12-05, and `ProfilePage.dateModified` is
+  `2026-12-05T09:00:00+01:00`. Meaning and leggings titles, meta
+  descriptions, and sitemap `lastmod` values stay on 2026-11-28.
+- `scripts/validate_site_seo.py` requires `/camel-toe/swimwear/` as an
+  indexable route. The page tests check the canonical, title length, meta
+  description, Article and BreadcrumbList data, FAQ text, sitemap date, and
+  links from the homepage and the hub.
+
+This does not promise a ranking or a click-through change. After deployment,
+request indexing for the swimwear guide, the hub, and the homepage. Do not
+resubmit the meaning or leggings guides.
+
 ## Editorial roadmap
 
 ### Validated direct-main weekly automation
@@ -329,7 +377,7 @@ Track monthly:
 
 | Metric | First milestone | Later milestone |
 |---|---:|---:|
-| Valid sitemap pages indexed | 4 of 4 | Maintain 95%+ |
+| Valid sitemap pages indexed | 5 of 5 | Maintain 95%+ |
 | Brand query position | Top 3 | Position 1 |
 | Non-brand queries with impressions | Baseline | Sustained monthly growth |
 | Long-tail queries in top 10 | First 3 | 20+ qualified queries |
