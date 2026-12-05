@@ -106,14 +106,16 @@ Shared Camela skills remain owned by the private sibling.
   (site tag `50fda26f166440189ad237f54d0284db`). The separate automatic-setup
   site named `camelatoe.com` shows 0 and is not the one to read.
 - Validate with `python3 scripts/validate_site_seo.py` before deployment.
-- As of 2026-11-21, `/camel-toe/` is the clothing overview, including swimwear;
+- As of 2026-12-05, `/camel-toe/` is the clothing overview;
   `/camel-toe/meaning/` answers the definition query; `/camel-toe/leggings/`
-  owns seam and gusset detail. Search Console for October 23–November 19 showed
-  all four canonical URLs indexed and 211 impressions on the meaning page at an
-  average position of 50.5, so that page was rewritten in place. Do not add
-  another URL in this cluster until a later review shows the definition page
-  is no longer the first page to improve. The 2027-02-20 owner targets are in
-  `docs/WEBSITE_SEO_PLAN.md` and are not a ranking promise.
+  owns seam and gusset detail; `/camel-toe/swimwear/` owns swimsuit and bikini
+  fit, including lining, wet fabric, rise, ties, and care. Search Console for
+  November 6–December 3, 2026 showed the leggings guide as the best performer
+  and swimwear queries served only by the hub, so that review added this one
+  swimwear URL. The meaning page stays in place. Do not add another URL in
+  this cluster until a later review shows a query the current pages do not
+  answer. The 2027-02-20 owner targets are in `docs/WEBSITE_SEO_PLAN.md` and
+  are not a ranking promise.
 - Recurring SEO editorial work is orchestrated from the private sibling
   repository. After the website diff passes validation and safety review,
   commit it directly to local `main` and push `origin main` without

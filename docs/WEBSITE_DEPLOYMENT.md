@@ -157,8 +157,11 @@ Completed on 2026-07-23:
 Search Console may need time to process indexing data. Do not repeatedly submit
 unchanged URLs. After the 2026-11-19 content update, request indexing for the
 changed canonical URLs, starting with `https://camelatoe.com/camel-toe/`, then
-the meaning guide, the leggings guide, and the homepage. Use
-`docs/WEBSITE_SEO_PLAN.md` for the ongoing roadmap.
+the meaning guide, the leggings guide, and the homepage. As of 2026-12-05 the
+sitemap lists five indexable URLs, including
+`https://camelatoe.com/camel-toe/swimwear/`. Request indexing for that guide,
+the hub, and the homepage after the swimwear update. Do not resubmit a guide
+that did not change. Use `docs/WEBSITE_SEO_PLAN.md` for the ongoing roadmap.
 
 ## Public Repository Safety
 

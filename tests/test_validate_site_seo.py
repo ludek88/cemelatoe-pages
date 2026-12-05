@@ -218,6 +218,115 @@ class BrandEntityContractTest(unittest.TestCase):
         self.assertTrue(all(MODULE.FACEBOOK_PROFILE_URL in error or "camelastoe" in error for error in errors))
 
 
+class SwimwearGuideContractTest(unittest.TestCase):
+    """The swimwear guide follows the same indexable-page contract as the others."""
+
+    def setUp(self) -> None:
+        self.pages = {
+            route: path.read_text(encoding="utf-8")
+            for route, path in MODULE.discover_indexable_pages().items()
+        }
+        self.html = self.pages["/camel-toe/swimwear/"]
+        self.parser = MODULE.PageParser()
+        self.parser.feed(self.html)
+
+    def test_route_is_required_and_indexable(self) -> None:
+        self.assertIn("/camel-toe/swimwear/", MODULE.REQUIRED_ROUTES)
+        self.assertIn("/camel-toe/swimwear/", self.pages)
+
+    def test_title_description_and_canonical(self) -> None:
+        self.assertLessEqual(len(self.parser.title), 60)
+        self.assertIn("Swimwear", self.parser.title)
+        self.assertIn("Bikini", self.parser.title)
+        description = self.parser.descriptions[0]
+        self.assertGreaterEqual(len(description), 140)
+        self.assertLessEqual(len(description), 165)
+        self.assertIn("swimsuits", description)
+        self.assertIn("bikinis", description)
+        self.assertEqual(
+            self.parser.canonicals,
+            ["https://camelatoe.com/camel-toe/swimwear/"],
+        )
+        self.assertEqual(
+            self.parser.og_urls,
+            ["https://camelatoe.com/camel-toe/swimwear/"],
+        )
+
+    def test_schema_matches_the_other_guides(self) -> None:
+        documents = MODULE.json_ld_documents(self.html)
+        nodes = [node for document in documents for node in MODULE.structured_data_nodes(document)]
+        types = [item for node in nodes for item in MODULE.node_types(node)]
+        self.assertIn("Article", types)
+        self.assertIn("BreadcrumbList", types)
+        self.assertIn("FAQPage", types)
+        articles = [node for node in nodes if "Article" in MODULE.node_types(node)]
+        self.assertEqual(len(articles), 1)
+        self.assertEqual(articles[0]["publisher"], MODULE.CAMELA_PERSON)
+        self.assertEqual(articles[0]["isPartOf"], {"@id": MODULE.WEBSITE_ID})
+        self.assertEqual(articles[0]["dateModified"], "2026-12-05")
+        self.assertEqual(MODULE.faq_text_gaps(self.html), [])
+        questions = [node.get("name") for node in nodes if "Question" in MODULE.node_types(node)]
+        self.assertGreaterEqual(len(questions), 3)
+
+    def test_internal_links_and_diagram(self) -> None:
+        for href in (
+            "/camel-toe/",
+            "/camel-toe/leggings/",
+            "/camel-toe/meaning/",
+            "/#about",
+        ):
+            self.assertIn(f'href="{href}"', self.html)
+        self.assertIn('href="/camel-toe/swimwear/"', self.pages["/"])
+        self.assertIn('href="/camel-toe/swimwear/"', self.pages["/camel-toe/"])
+        diagrams = [
+            attrs
+            for attrs in self.parser.image_attrs
+            if (attrs.get("src") or "").endswith("swimwear-construction.svg")
+        ]
+        self.assertEqual(len(diagrams), 1)
+        alt = diagrams[0].get("alt") or ""
+        self.assertIn("lining", alt)
+        self.assertIn("front seam", alt)
+        self.assertTrue(diagrams[0].get("aria-describedby"))
+        svg = (MODULE.SITE / "assets" / "swimwear-construction.svg").read_text(encoding="utf-8")
+        self.assertIn('role="img"', svg)
+        self.assertIn("aria-labelledby", svg)
+        self.assertIn("<title", svg)
+        self.assertLess(len(svg.encode("utf-8")), 20_000)
+
+    def test_sitemap_dates_follow_the_edited_pages_only(self) -> None:
+        root = MODULE.ET.parse(MODULE.SITE / "sitemap.xml").getroot()
+        namespace = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+        lastmods = {
+            (node.find("sm:loc", namespace).text or "").strip(): (
+                node.find("sm:lastmod", namespace).text or ""
+            ).strip()
+            for node in root.findall("sm:url", namespace)
+        }
+        self.assertEqual(
+            lastmods,
+            {
+                "https://camelatoe.com/": "2026-12-05",
+                "https://camelatoe.com/camel-toe/": "2026-12-05",
+                "https://camelatoe.com/camel-toe/meaning/": "2026-11-28",
+                "https://camelatoe.com/camel-toe/leggings/": "2026-11-28",
+                "https://camelatoe.com/camel-toe/swimwear/": "2026-12-05",
+            },
+        )
+
+    def test_existing_titles_and_descriptions_stay_put(self) -> None:
+        expected = {
+            "/": "Camela Toe | Body-Positive Fashion and Creator Content",
+            "/camel-toe/": "Camel Toe Guide: Fit, Swimwear and Meaning | Camela Toe",
+            "/camel-toe/meaning/": "Camel Toe Meaning: What Does It Mean? | Camela Toe",
+            "/camel-toe/leggings/": "Camel Toe in Leggings: Fit & Seam Guide | Camela Toe",
+        }
+        for route, title in expected.items():
+            parser = MODULE.PageParser()
+            parser.feed(self.pages[route])
+            self.assertEqual(parser.title, title)
+
+
 class StructuredDataDateTimeTest(unittest.TestCase):
     def test_accepts_iso8601_datetime_with_offset(self) -> None:
         self.assertTrue(
