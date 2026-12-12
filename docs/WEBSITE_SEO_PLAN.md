@@ -1,6 +1,6 @@
 # Camela Toe SEO Goal and Operating Plan
 
-Last updated: 2026-12-05
+Last updated: 2026-12-12
 
 ## North-star goal
 
@@ -43,8 +43,9 @@ later reviews. It is not evidence that a content change will produce it.
   the author stays Camela Toe Editorial), `BreadcrumbList`, and appropriate
   FAQ structured data.
 - A topic hub plus three independently useful supporting guides. The
-  swimwear guide was added on 2026-12-05. Meaning, leggings, and swimwear
-  each answer a different question.
+  swimwear guide was added on 2026-12-05. The leggings guide was deepened
+  on 2026-12-12. Meaning, leggings, and swimwear each answer a different
+  question. No further URL was added in this cluster.
 - Descriptive internal links between the creator profile, topic hub, definition,
   and leggings guide.
 - A 1200×630 social-sharing image. Other pages may use a different preview
@@ -315,6 +316,52 @@ What changed, and why:
 This does not promise a ranking or a click-through change. After deployment,
 request indexing for the swimwear guide, the hub, and the homepage. Do not
 resubmit the meaning or leggings guides.
+
+## December 12, 2026 leggings guide
+
+Search Console for the 28 days ending December 10, 2026 showed
+`/camel-toe/leggings/` at 141 impressions, average position 10.1, and a
+1.4% click-through rate. Query
+rows included “camel toe leggings” (16 impressions, position 11.0) and
+“cameltoe leggings” (15 impressions, position 9.3). The swimwear guide
+added on December 5 stays the pattern for a practical garment page. No new
+URL was added. The meaning title was left alone. This pass deepens the
+leggings guide that already matches the query.
+
+What changed, and why:
+
+- `/camel-toe/leggings/` now explains why the outline shows in leggings
+  (rise, center-front seam, gusseted crotch, fabric weight and opacity,
+  compression, and size), how to choose a pair (gusset type, GSM as a
+  shopper’s range, seamless versus seamed, high-rise fit, sizing up, and
+  inseam versus front-rise length), a squat test and small fixes (seamless
+  underwear, a liner, a longer top), and short notes for yoga, running, and
+  the gym. The visible FAQ matches the FAQPage data. The Article publisher
+  is the same Person `#camela`, with the same `sameAs` list. No ranking is
+  claimed.
+- The title is now “Camel Toe Leggings: Seams, Gussets, and Fit | Camela Toe”,
+  so the query phrase leads and the brand suffix stays. The meta description
+  leads with the same phrase and names the seam, gusset, rise, fabric
+  weight, and squat test. The canonical URL is unchanged. `dateModified`
+  and the visible updated line are 2026-12-12.
+- The new image is an SVG flat lay of three leggings, labeled center-front
+  seam, diamond gusset, and seamless front. It is a garment diagram. The
+  existing photographic flat lay stays as the social preview. The older
+  WebP diagram remains on the hub, which already says that drawing groups
+  the smoother-front ideas. The leggings page is where those patterns are
+  separated.
+- The page links to the hub, the meaning guide, the swimwear guide, and
+  Camela’s profile at `/#about`. Those pages already link back. Homepage,
+  hub, meaning, and swimwear titles were not rewritten. Sitemap `lastmod`
+  for `/camel-toe/leggings/` is 2026-12-12. `/camel-toe/swimwear/` remains
+  in the sitemap at 2026-12-05. The other `lastmod` values stay put.
+- Tests cover the title, description, canonical, Article and Breadcrumb
+  data, FAQ text, the SVG diagram, the internal links, and the sitemap
+  date.
+
+This does not promise a ranking or a click-through change. After deployment,
+request indexing for the leggings guide only. Do not resubmit the homepage,
+the hub, the meaning guide, or the swimwear guide.
 
 ## Editorial roadmap
 
