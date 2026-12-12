@@ -116,6 +116,16 @@ Shared Camela skills remain owned by the private sibling.
   this cluster until a later review shows a query the current pages do not
   answer. The 2027-02-20 owner targets are in `docs/WEBSITE_SEO_PLAN.md` and
   are not a ranking promise.
+- As of 2026-12-12, `/camel-toe/leggings/` is the deepened leggings fit
+  guide: rise, center-front seam versus gusset, fabric weight, compression,
+  sizing and length, a squat test, yoga, running, gym notes, and a visible
+  FAQ that matches the FAQPage data. Search Console for the 28 days ending
+  2026-12-10 showed that URL at about position 10 for camel toe leggings
+  queries (141 impressions, position 10.1, CTR 1.4%). The title may lead
+  with that query and must keep the suffix `| Camela Toe`. The canonical
+  URL stays `https://camelatoe.com/camel-toe/leggings/`. Sitemap `lastmod`
+  for that URL is 2026-12-12. `/camel-toe/swimwear/` stays in the sitemap.
+  No new URL was added. This is not a ranking promise.
 - Recurring SEO editorial work is orchestrated from the private sibling
   repository. After the website diff passes validation and safety review,
   commit it directly to local `main` and push `origin main` without

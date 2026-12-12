@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="820" viewBox="0 0 640 820" role="img" aria-labelledby="title desc" xml:lang="en">
+  <title id="title">Leggings construction</title>
+  <desc id="desc">Three high-rise leggings drawn as garment flat lays. The first has a center-front seam, the second a diamond gusset outlined in stitching, and the third a seamless front. A legend under the garments repeats those three labels. The drawing shows the garments only.</desc>
+  <rect width="640" height="820" fill="#f6efe8"/>
+  <text x="320" y="58" fill="#2c2422" font-family="Georgia, 'Times New Roman', 'Liberation Serif', serif" font-size="36" text-anchor="middle">Leggings construction</text>
+  <text x="320" y="92" fill="#7a4a56" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="18" text-anchor="middle">Three front patterns, garment flat lay</text>
+  <line x1="210" y1="114" x2="300" y2="114" stroke="#c48996" stroke-width="1.5"/>
+  <circle cx="320" cy="114" r="4" fill="#c48996"/>
+  <line x1="340" y1="114" x2="430" y2="114" stroke="#c48996" stroke-width="1.5"/>
+
+  <g transform="translate(120 188)">
+    <path d="M-48 0 H48 L54 32 L60 268 L10 268 L0 214 L-10 268 L-60 268 L-54 32 Z" fill="#2b2624"/>
+    <path d="M-48 0 H48 L54 32 H-54 Z" fill="#3d3632"/>
+    <line x1="0" y1="32" x2="0" y2="198" stroke="#f0c3cb" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"/>
+    <circle cx="0" cy="-32" r="16" fill="#7d3b4e"/>
+    <text x="0" y="-26" fill="#fff7f2" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="18" font-weight="700" text-anchor="middle">1</text>
+  </g>
+
+  <g transform="translate(320 188)">
+    <path d="M-48 0 H48 L54 32 L60 268 L10 268 L0 214 L-10 268 L-60 268 L-54 32 Z" fill="#2b2624"/>
+    <path d="M-48 0 H48 L54 32 H-54 Z" fill="#3d3632"/>
+    <path d="M0 96 L22 128 L0 162 L-22 128 Z" fill="none" stroke="#f0c3cb" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <circle cx="0" cy="-32" r="16" fill="#7d3b4e"/>
+    <text x="0" y="-26" fill="#fff7f2" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="18" font-weight="700" text-anchor="middle">2</text>
+  </g>
+
+  <g transform="translate(520 188)">
+    <path d="M-48 0 H48 L54 32 L60 268 L10 268 L0 214 L-10 268 L-60 268 L-54 32 Z" fill="#2b2624"/>
+    <path d="M-48 0 H48 L54 32 H-54 Z" fill="#3d3632"/>
+    <circle cx="0" cy="-32" r="16" fill="#7d3b4e"/>
+    <text x="0" y="-26" fill="#fff7f2" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="18" font-weight="700" text-anchor="middle">3</text>
+  </g>
+
+  <g fill="#7d3b4e" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="28" font-weight="700">
+    <text x="48" y="540">1  Center-front seam</text>
+    <text x="48" y="608">2  Diamond gusset</text>
+    <text x="48" y="676">3  Seamless front</text>
+  </g>
+  <g fill="#5c4a46" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="20">
+    <text x="92" y="570">One stitched line down the front</text>
+    <text x="92" y="638">A separate panel at the join</text>
+    <text x="92" y="706">No center seam on the front</text>
+  </g>
+  <text x="320" y="772" fill="#8a736c" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" font-size="16" text-anchor="middle">A garment diagram. A gusset and a seamless front are different patterns.</text>
+</svg>
