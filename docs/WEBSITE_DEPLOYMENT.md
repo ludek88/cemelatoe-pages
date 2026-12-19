@@ -160,7 +160,10 @@ changed canonical URLs, starting with `https://camelatoe.com/camel-toe/`, then
 the meaning guide, the leggings guide, and the homepage. As of 2026-12-05 the
 sitemap lists five indexable URLs, including
 `https://camelatoe.com/camel-toe/swimwear/`. Request indexing for that guide,
-the hub, and the homepage after the swimwear update. Do not resubmit a guide
+the hub, and the homepage after the swimwear update. As of 2026-12-19 the
+sitemap lists six indexable URLs, including
+`https://camelatoe.com/camel-toe/jeans/`. Request indexing for that guide,
+the hub, and the homepage after the jeans update. Do not resubmit a guide
 that did not change. Use `docs/WEBSITE_SEO_PLAN.md` for the ongoing roadmap.
 
 ## Public Repository Safety

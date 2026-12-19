@@ -278,6 +278,7 @@ class SwimwearGuideContractTest(unittest.TestCase):
             self.assertIn(f'href="{href}"', self.html)
         self.assertIn('href="/camel-toe/swimwear/"', self.pages["/"])
         self.assertIn('href="/camel-toe/swimwear/"', self.pages["/camel-toe/"])
+        self.assertIn('href="/camel-toe/jeans/"', self.html)
         diagrams = [
             attrs
             for attrs in self.parser.image_attrs
@@ -306,11 +307,12 @@ class SwimwearGuideContractTest(unittest.TestCase):
         self.assertEqual(
             lastmods,
             {
-                "https://camelatoe.com/": "2026-12-05",
-                "https://camelatoe.com/camel-toe/": "2026-12-05",
+                "https://camelatoe.com/": "2026-12-19",
+                "https://camelatoe.com/camel-toe/": "2026-12-19",
                 "https://camelatoe.com/camel-toe/meaning/": "2026-11-28",
                 "https://camelatoe.com/camel-toe/leggings/": "2026-12-12",
                 "https://camelatoe.com/camel-toe/swimwear/": "2026-12-05",
+                "https://camelatoe.com/camel-toe/jeans/": "2026-12-19",
             },
         )
 
@@ -320,6 +322,7 @@ class SwimwearGuideContractTest(unittest.TestCase):
             "/camel-toe/": "Camel Toe Guide: Fit, Swimwear and Meaning | Camela Toe",
             "/camel-toe/meaning/": "Camel Toe Meaning: What Does It Mean? | Camela Toe",
             "/camel-toe/leggings/": "Camel Toe Leggings: Seams, Gussets, and Fit | Camela Toe",
+            "/camel-toe/swimwear/": "Camel Toe in Swimwear: Bikini Fit Guide | Camela Toe",
         }
         for route, title in expected.items():
             parser = MODULE.PageParser()
@@ -392,8 +395,9 @@ class LeggingsGuideContractTest(unittest.TestCase):
             "/#about",
         ):
             self.assertIn(f'href="{href}"', self.html)
-        for route in ("/", "/camel-toe/", "/camel-toe/meaning/", "/camel-toe/swimwear/"):
+        for route in ("/", "/camel-toe/", "/camel-toe/meaning/", "/camel-toe/swimwear/", "/camel-toe/jeans/"):
             self.assertIn('href="/camel-toe/leggings/', self.pages[route])
+        self.assertIn('href="/camel-toe/jeans/"', self.html)
         self.assertIn('id="about"', self.pages["/"])
         diagrams = [
             attrs
@@ -424,6 +428,144 @@ class LeggingsGuideContractTest(unittest.TestCase):
             self.assertNotIn(banned, visible)
         for activity in ("yoga", "running", "gym", "squat", "gsm"):
             self.assertIn(activity, visible)
+
+
+class JeansGuideContractTest(unittest.TestCase):
+    """The jeans guide follows the same indexable-page contract as the other garment pages."""
+
+    def setUp(self) -> None:
+        self.pages = {
+            route: path.read_text(encoding="utf-8")
+            for route, path in MODULE.discover_indexable_pages().items()
+        }
+        self.html = self.pages["/camel-toe/jeans/"]
+        self.parser = MODULE.PageParser()
+        self.parser.feed(self.html)
+
+    def test_route_is_required_and_indexable(self) -> None:
+        self.assertIn("/camel-toe/jeans/", MODULE.REQUIRED_ROUTES)
+        self.assertIn("/camel-toe/jeans/", self.pages)
+
+    def test_title_description_and_canonical(self) -> None:
+        self.assertLessEqual(len(self.parser.title), 60)
+        self.assertTrue(self.parser.title.endswith("| Camela Toe"))
+        self.assertIn("Jeans", self.parser.title)
+        self.assertIn("Rise", self.parser.title)
+        self.assertIn("Fly Seam", self.parser.title)
+        description = self.parser.descriptions[0]
+        self.assertGreaterEqual(len(description), 140)
+        self.assertLessEqual(len(description), 165)
+        self.assertTrue(description.lower().startswith("camel toe in jeans"))
+        self.assertIn("shorts", description)
+        self.assertIn("trousers", description)
+        self.assertEqual(
+            self.parser.canonicals,
+            ["https://camelatoe.com/camel-toe/jeans/"],
+        )
+        self.assertEqual(
+            self.parser.og_urls,
+            ["https://camelatoe.com/camel-toe/jeans/"],
+        )
+        self.assertEqual(self.parser.h1_count, 1)
+        self.assertEqual(
+            self.parser.og_images,
+            ["https://camelatoe.com/assets/camela-social-card.png"],
+        )
+        self.assertEqual(self.parser.og_image_widths, ["1200"])
+        self.assertEqual(self.parser.og_image_heights, ["630"])
+
+    def test_schema_matches_the_other_guides(self) -> None:
+        documents = MODULE.json_ld_documents(self.html)
+        nodes = [node for document in documents for node in MODULE.structured_data_nodes(document)]
+        types = [item for node in nodes for item in MODULE.node_types(node)]
+        self.assertIn("Article", types)
+        self.assertIn("BreadcrumbList", types)
+        self.assertIn("FAQPage", types)
+        articles = [node for node in nodes if "Article" in MODULE.node_types(node)]
+        self.assertEqual(len(articles), 1)
+        self.assertEqual(articles[0]["publisher"], MODULE.CAMELA_PERSON)
+        self.assertEqual(articles[0]["publisher"]["sameAs"], MODULE.OFFICIAL_SAME_AS)
+        self.assertEqual(articles[0]["isPartOf"], {"@id": MODULE.WEBSITE_ID})
+        self.assertEqual(articles[0]["author"]["name"], "Camela Toe Editorial")
+        self.assertEqual(articles[0]["datePublished"], "2026-12-19")
+        self.assertEqual(articles[0]["dateModified"], "2026-12-19")
+        self.assertIn("Updated December 19, 2026", self.html)
+        self.assertEqual(MODULE.faq_text_gaps(self.html), [])
+        questions = [node.get("name") for node in nodes if "Question" in MODULE.node_types(node)]
+        self.assertEqual(
+            questions,
+            [
+                "Why can jeans show camel toe?",
+                "Do high-waisted jeans prevent camel toe?",
+                "Should I size up in jeans?",
+                "Can a tailor fix jeans I already own?",
+                "Are denim shorts different from jeans?",
+            ],
+        )
+
+    def test_internal_links_and_diagram(self) -> None:
+        for href in (
+            "/camel-toe/",
+            "/camel-toe/leggings/",
+            "/camel-toe/swimwear/",
+            "/camel-toe/meaning/",
+            "/#about",
+        ):
+            self.assertIn(f'href="{href}"', self.html)
+        for route in (
+            "/",
+            "/camel-toe/",
+            "/camel-toe/meaning/",
+            "/camel-toe/leggings/",
+            "/camel-toe/swimwear/",
+        ):
+            self.assertIn('href="/camel-toe/jeans/"', self.pages[route])
+        diagrams = [
+            attrs
+            for attrs in self.parser.image_attrs
+            if (attrs.get("src") or "").endswith("jeans-construction.svg")
+        ]
+        self.assertEqual(len(diagrams), 1)
+        alt = (diagrams[0].get("alt") or "").lower()
+        self.assertIn("short front rise", alt)
+        self.assertIn("balanced front rise", alt)
+        self.assertIn("j-stitch", alt)
+        self.assertIn("felled", alt)
+        self.assertIn("garments only", alt)
+        self.assertEqual(diagrams[0].get("width"), "640")
+        self.assertEqual(diagrams[0].get("height"), "900")
+        self.assertTrue(diagrams[0].get("aria-describedby"))
+        svg = (MODULE.SITE / "assets" / "jeans-construction.svg").read_text(encoding="utf-8")
+        self.assertIn('role="img"', svg)
+        self.assertIn("aria-labelledby", svg)
+        self.assertIn("<title", svg)
+        self.assertIn("Short front rise", svg)
+        self.assertIn("Balanced front rise", svg)
+        self.assertIn("J-stitch fly seam", svg)
+        self.assertIn("Felled crotch intersection", svg)
+        self.assertLess(len(svg.encode("utf-8")), 20_000)
+        sitemap = (MODULE.SITE / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("https://camelatoe.com/camel-toe/jeans/", sitemap)
+
+    def test_page_stays_non_explicit_and_makes_no_ranking_promise(self) -> None:
+        visible = MODULE.visible_text(self.html).lower()
+        for banned in ("labia", "genital", "vagina", "nude", "will rank", "top 5", "page 1"):
+            self.assertNotIn(banned, visible)
+        for topic in ("rigid", "stretch", "j-stitch", "gusset", "shorts", "trousers", "sit"):
+            self.assertIn(topic, visible)
+
+    def test_hub_points_to_the_jeans_guide(self) -> None:
+        hub = self.pages["/camel-toe/"]
+        self.assertIn('href="/camel-toe/jeans/"', hub)
+        self.assertIn("Updated December 19, 2026", hub)
+        documents = MODULE.json_ld_documents(hub)
+        articles = [
+            node
+            for document in documents
+            for node in MODULE.structured_data_nodes(document)
+            if "Article" in MODULE.node_types(node)
+        ]
+        self.assertEqual(articles[0]["dateModified"], "2026-12-19")
 
 
 class StructuredDataDateTimeTest(unittest.TestCase):

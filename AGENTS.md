@@ -126,6 +126,12 @@ Shared Camela skills remain owned by the private sibling.
   URL stays `https://camelatoe.com/camel-toe/leggings/`. Sitemap `lastmod`
   for that URL is 2026-12-12. `/camel-toe/swimwear/` stays in the sitemap.
   No new URL was added. This is not a ranking promise.
+- As of 2026-12-19, `/camel-toe/jeans/` is the jeans, denim shorts, and
+  tailored-trousers fit guide: rise, J-stitch fly seam, felled seams,
+  dressing-room checks, and practical adjustments. The hub at `/camel-toe/`
+  now points to that URL for jeans and trousers, and still owns one-piece
+  performance clothes. Sitemap `lastmod` for `/camel-toe/jeans/`, `/`, and
+  `/camel-toe/` is 2026-12-19. This is not a ranking promise.
 - Recurring SEO editorial work is orchestrated from the private sibling
   repository. After the website diff passes validation and safety review,
   commit it directly to local `main` and push `origin main` without
