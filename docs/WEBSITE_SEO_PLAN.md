@@ -1,6 +1,6 @@
 # Camela Toe SEO Goal and Operating Plan
 
-Last updated: 2026-12-12
+Last updated: 2026-12-19
 
 ## North-star goal
 
@@ -42,10 +42,10 @@ later reviews. It is not evidence that a content change will produce it.
   `https://camelatoe.com/#camela`), `Article` (publisher is that same Person;
   the author stays Camela Toe Editorial), `BreadcrumbList`, and appropriate
   FAQ structured data.
-- A topic hub plus three independently useful supporting guides. The
+- A topic hub plus four independently useful supporting guides. The
   swimwear guide was added on 2026-12-05. The leggings guide was deepened
-  on 2026-12-12. Meaning, leggings, and swimwear each answer a different
-  question. No further URL was added in this cluster.
+  on 2026-12-12. The jeans guide was added on 2026-12-19. Meaning,
+  leggings, swimwear, and jeans each answer a different question.
 - Descriptive internal links between the creator profile, topic hub, definition,
   and leggings guide.
 - A 1200×630 social-sharing image. Other pages may use a different preview
@@ -363,6 +363,57 @@ This does not promise a ranking or a click-through change. After deployment,
 request indexing for the leggings guide only. Do not resubmit the homepage,
 the hub, the meaning guide, or the swimwear guide.
 
+## December 19, 2026 jeans guide
+
+Search Console for November 20–December 17, 2026 showed 45 clicks, 1.63K
+impressions, a 2.8% click-through rate, and an average position of 28.6.
+`/camel-toe/swimwear/` reached 10 clicks, 180 impressions, a 5.6%
+click-through rate, and average position 12.4 in two weeks.
+`/camel-toe/leggings/` was at average position 10.9 with 4 clicks.
+Garment-specific fit guides remain the pages that earn clicks. Jeans,
+denim shorts, high-waisted jeans, and tailored trousers had no dedicated
+URL, so this run added one jeans article.
+
+What changed, and why:
+
+- `/camel-toe/jeans/` is a fit guide for jeans, denim shorts, and tailored
+  trousers. It explains why rigid and stretch denim differ from gym
+  leggings, including the felled crotch intersection, the J-stitch fly
+  seam, and the usual lack of a gusset. It also covers front rise versus
+  back rise, high-waisted jeans that pull up when sitting, shorts and
+  trousers, dressing-room checks, and practical fixes for a pair already
+  owned. The visible FAQ matches the FAQPage data. The Article publisher
+  is the same Person `#camela`, with the same `sameAs` list. No ranking is
+  claimed.
+- The title is “Camel Toe Jeans: Rise, Fly Seam, and Denim Fit | Camela
+  Toe”. The requested longer title exceeded the validator’s 65-character
+  limit, so the published title keeps the query lead and the brand suffix.
+  The canonical URL is `https://camelatoe.com/camel-toe/jeans/`.
+- The only new image is an SVG flat lay of jeans. Labels mark a short
+  front rise, a balanced front rise, the J-stitch fly seam, and the felled
+  crotch intersection. It is a garment diagram. The social preview reuses
+  the existing first-party card, `camela-social-card.png`.
+- The hub’s jeans section is now a short pointer to that guide. The hub
+  still owns one-piece performance clothes and the clothing overview. Its
+  `dateModified` and sitemap `lastmod` are 2026-12-19. The hub title and
+  meta description are unchanged.
+- The homepage about note, guide links, and footer link to the new URL.
+  Homepage title, meta description, Person schema, and social links are
+  unchanged. Sitemap `lastmod` for the homepage is 2026-12-19, and
+  `ProfilePage.dateModified` is `2026-12-19T09:00:00+01:00`. Meaning,
+  leggings, and swimwear titles and meta descriptions stay put. Those
+  pages add a Continue reading link to the jeans guide. Their sitemap
+  `lastmod` values stay on the previous editorial dates.
+- `scripts/validate_site_seo.py` requires `/camel-toe/jeans/` as an
+  indexable route. The page tests check the canonical, title length, meta
+  description, Article and BreadcrumbList data, FAQ text, the SVG diagram,
+  sitemap date, and links from the homepage, the hub, and the other
+  guides.
+
+This does not promise a ranking or a click-through change. After deployment,
+request indexing for the jeans guide, the hub, and the homepage. Do not
+resubmit the meaning, leggings, or swimwear guides.
+
 ## Editorial roadmap
 
 ### Validated direct-main weekly automation
@@ -424,7 +475,7 @@ Track monthly:
 
 | Metric | First milestone | Later milestone |
 |---|---:|---:|
-| Valid sitemap pages indexed | 5 of 5 | Maintain 95%+ |
+| Valid sitemap pages indexed | 6 of 6 | Maintain 95%+ |
 | Brand query position | Top 3 | Position 1 |
 | Non-brand queries with impressions | Baseline | Sustained monthly growth |
 | Long-tail queries in top 10 | First 3 | 20+ qualified queries |
