@@ -27,6 +27,7 @@ request only when the user explicitly requests one.
 - `site/camel-toe/leggings/index.html` - leggings construction and fit guide.
 - `site/camel-toe/swimwear/index.html` - swimsuit and bikini fit guide.
 - `site/camel-toe/jeans/index.html` - jeans, denim shorts, and trousers fit guide.
+- `site/camel-toe/how-to-prevent/index.html` - practical how-to-prevent fit checklist.
 - `site/privacy.html` - privacy page kept for Meta/app review and direct links.
 - `site/data-deletion.html` - data deletion page kept for Meta/app review.
 - `site/404.html` - real not-found page with `noindex`.
