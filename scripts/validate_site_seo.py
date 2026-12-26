@@ -23,6 +23,7 @@ REQUIRED_ROUTES = {
     "/camel-toe/leggings/",
     "/camel-toe/swimwear/",
     "/camel-toe/jeans/",
+    "/camel-toe/how-to-prevent/",
 }
 CAMELA_ID = f"{ORIGIN}/#camela"
 WEBSITE_ID = f"{ORIGIN}/#website"

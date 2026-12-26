@@ -132,6 +132,18 @@ Shared Camela skills remain owned by the private sibling.
   now points to that URL for jeans and trousers, and still owns one-piece
   performance clothes. Sitemap `lastmod` for `/camel-toe/jeans/`, `/`, and
   `/camel-toe/` is 2026-12-19. This is not a ranking promise.
+- As of 2026-12-26, `/camel-toe/how-to-prevent/` is the practical
+  how-to-prevent checklist: seams and gussets, rise, fabric weight,
+  underwear and liners, dressing-room movement, and quick adjustments.
+  The requested longer title exceeded the validator’s 65-character limit,
+  so the published title is
+  `How to Prevent Camel Toe: Fit, Fabric, Seams | Camela Toe`. The
+  canonical URL stays `https://camelatoe.com/camel-toe/how-to-prevent/`.
+  The homepage official-links copy now mentions that Camela Toe is also
+  searched as CamelaToe, while keeping the required official-links
+  snippets and the existing social hrefs. Sitemap `lastmod` for the new
+  URL and every edited canonical page is 2026-12-26. This is not a
+  ranking promise.
 - Recurring SEO editorial work is orchestrated from the private sibling
   repository. After the website diff passes validation and safety review,
   commit it directly to local `main` and push `origin main` without

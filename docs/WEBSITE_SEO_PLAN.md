@@ -1,6 +1,6 @@
 # Camela Toe SEO Goal and Operating Plan
 
-Last updated: 2026-12-19
+Last updated: 2026-12-26
 
 ## North-star goal
 
@@ -26,6 +26,15 @@ Owner target recorded on 2026-11-19, still without a ranking promise: by
 and a top-10 result for `camel toe meaning`. Treat that as the scoreboard for
 later reviews. It is not evidence that a content change will produce it.
 
+Milestone 1 was recorded as achieved on 2026-12-22 against the first-milestone
+scoreboard above. That record is a dated owner note, not a ranking promise
+and not a claim that a later edit will hold those positions.
+
+Phase 2 targets, still without a ranking promise, are due by 2027-03-31 and
+follow the later-milestone column: maintain 95%+ of canonical pages indexed,
+keep working toward brand position 1, sustain non-brand impression growth,
+and reach 20 or more qualified long-tail queries in the top 10.
+
 ## Implemented foundation
 
 - One canonical origin: `https://camelatoe.com`.
@@ -42,10 +51,11 @@ later reviews. It is not evidence that a content change will produce it.
   `https://camelatoe.com/#camela`), `Article` (publisher is that same Person;
   the author stays Camela Toe Editorial), `BreadcrumbList`, and appropriate
   FAQ structured data.
-- A topic hub plus four independently useful supporting guides. The
+- A topic hub plus five independently useful supporting guides. The
   swimwear guide was added on 2026-12-05. The leggings guide was deepened
-  on 2026-12-12. The jeans guide was added on 2026-12-19. Meaning,
-  leggings, swimwear, and jeans each answer a different question.
+  on 2026-12-12. The jeans guide was added on 2026-12-19. The
+  how-to-prevent guide was added on 2026-12-26. Meaning, leggings,
+  swimwear, jeans, and how-to-prevent each answer a different question.
 - Descriptive internal links between the creator profile, topic hub, definition,
   and leggings guide.
 - A 1200×630 social-sharing image. Other pages may use a different preview
@@ -414,6 +424,49 @@ This does not promise a ranking or a click-through change. After deployment,
 request indexing for the jeans guide, the hub, and the homepage. Do not
 resubmit the meaning, leggings, or swimwear guides.
 
+## December 26, 2026 how-to-prevent guide
+
+The jeans guide answered a garment query. People also search for a practical
+prevention checklist that is not limited to one cloth. This run added one
+how-to-prevent article. No ranking is claimed.
+
+What changed, and why:
+
+- `/camel-toe/how-to-prevent/` is a practical fit guide. It covers six
+  levers: front seam and gusset construction, rise and torso length, fabric
+  weight and a matte finish, underwear and liners, a dressing-room movement
+  check, and quick adjustments when already dressed. The visible FAQ matches
+  the FAQPage data. The Article publisher is the same Person `#camela`, with
+  the same `sameAs` list.
+- The requested title, “How to Prevent Camel Toe: Practical Fit, Fabric, and
+  Seam Guide | Camela Toe”, exceeded the validator’s 65-character limit, so
+  the published title is “How to Prevent Camel Toe: Fit, Fabric, Seams |
+  Camela Toe”. The query lead and the brand suffix stay. The canonical URL
+  is `https://camelatoe.com/camel-toe/how-to-prevent/`.
+- The only new image is an SVG garment checklist. Labels mark a center seam,
+  a gusset panel, a short rise, a rise allowance, a thin sheen knit, and a
+  thicker matte knit. It is a garment diagram. The social preview reuses the
+  existing first-party card, `camela-social-card.png`.
+- The homepage official-links copy now notes that Camela Toe, also searched
+  as CamelaToe, publishes her official updates at camelatoe.com. The
+  required official-links snippets, the WebSite and Person `alternateName`
+  values, and the existing social hrefs stay in place. No new social href
+  was added on the guides.
+- Guide author boxes still link only to `/#about`. The copy now invites
+  readers who want Camela’s fashion, fitness, and official links to visit
+  that homepage profile.
+- The homepage, the hub, and the meaning, leggings, swimwear, and jeans
+  guides link to the new URL. Sitemap `lastmod` for the new page and every
+  edited canonical page is 2026-12-26.
+- `scripts/validate_site_seo.py` requires `/camel-toe/how-to-prevent/` as an
+  indexable route. The page tests check the canonical, title length, meta
+  description, Article and BreadcrumbList data, FAQ text, the SVG diagram,
+  sitemap date, and links from the homepage, the hub, and the other guides.
+
+This does not promise a ranking or a click-through change. After deployment,
+request indexing for the how-to-prevent guide and the edited canonical
+pages.
+
 ## Editorial roadmap
 
 ### Validated direct-main weekly automation
@@ -475,7 +528,7 @@ Track monthly:
 
 | Metric | First milestone | Later milestone |
 |---|---:|---:|
-| Valid sitemap pages indexed | 6 of 6 | Maintain 95%+ |
+| Valid sitemap pages indexed | 7 of 7 | Maintain 95%+ |
 | Brand query position | Top 3 | Position 1 |
 | Non-brand queries with impressions | Baseline | Sustained monthly growth |
 | Long-tail queries in top 10 | First 3 | 20+ qualified queries |
