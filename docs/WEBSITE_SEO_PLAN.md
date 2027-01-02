@@ -1,6 +1,6 @@
 # Camela Toe SEO Goal and Operating Plan
 
-Last updated: 2026-12-26
+Last updated: 2027-01-02
 
 ## North-star goal
 
@@ -466,6 +466,46 @@ What changed, and why:
 This does not promise a ranking or a click-through change. After deployment,
 request indexing for the how-to-prevent guide and the edited canonical
 pages.
+
+## January 2, 2027 snippet, links, and brand pass
+
+Search Console for December 4–31, 2026 showed 82 clicks, 3.41K
+impressions, a 2.4% click-through rate, and an average position of 31.7.
+`/camel-toe/swimwear/` led with 32 clicks at position 16.5. The clothing
+guides stayed around positions 11–17. Brand query “camela toe” sat at
+position 2.9 with 0 clicks, and the single-word query “camelatoe” had no
+row. No new URL was added. This is not a ranking promise.
+
+What changed, and why:
+
+- `/camel-toe/swimwear/` title is now “Camel Toe Swimsuit and Bikini Fit
+  Guide | Camela Toe”. The description, Open Graph, Twitter, H1, and
+  intro name swimsuits, bikinis, and bathing suits.
+- `/camel-toe/leggings/` title is now “Camel Toe Leggings and Yoga Pants
+  Fit | Camela Toe”. The description and H1 keep the leggings query and
+  add yoga pants.
+- `/camel-toe/jeans/` title is now “Camel Toe Jeans: Rise, Fly Seam,
+  Denim | Camela Toe”. The description keeps the jeans lead and names
+  denim shorts.
+- Each garment guide, the how-to-prevent checklist, the hub, and the
+  homepage link to the other cluster pages with descriptive anchors.
+  The homepage guide section and the hub both link to
+  `/camel-toe/how-to-prevent/`.
+- Homepage `WebSite.alternateName` is
+  `["Camela Toe", "Camela Toe Official", "CamelaToe", "camelatoe"]`.
+  Person `alternateName` is `["Camela Toe", "CamelaToe", "camelatoe"]`
+  on the homepage and in every embedded Person copy. The official-links
+  line now says Camela Toe is also searched as CamelaToe or camelatoe.
+  The homepage title stays “Camela Toe | Body-Positive Fashion and
+  Creator Content”. Social hrefs, including the Facebook profile
+  `https://www.facebook.com/558918060640371`, are unchanged.
+- Sitemap `lastmod` for every canonical page is 2027-01-02.
+- The validator now requires titles of 50–60 characters, descriptions of
+  140–155 characters, guide-cluster cross-links, one visible homepage
+  `camelatoe` mention, and the unchanged Facebook href.
+
+After deployment, request indexing for the changed canonical URLs. Do
+not treat this pass as a ranking promise.
 
 ## Editorial roadmap
 

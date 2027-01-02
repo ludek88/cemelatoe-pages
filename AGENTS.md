@@ -144,6 +144,15 @@ Shared Camela skills remain owned by the private sibling.
   snippets and the existing social hrefs. Sitemap `lastmod` for the new
   URL and every edited canonical page is 2026-12-26. This is not a
   ranking promise.
+- As of 2027-01-02, no new guide URL was added. `/camel-toe/swimwear/`
+  leads with swimsuit and bikini fit, `/camel-toe/leggings/` names
+  leggings and yoga pants, and `/camel-toe/jeans/` keeps the jeans query
+  with denim. Titles stay 50–60 characters with the `| Camela Toe`
+  suffix. The homepage Person and WebSite `alternateName` lists include
+  `Camela Toe`, `CamelaToe`, and `camelatoe`, and the homepage has one
+  visible `camelatoe` mention. The Facebook button stays
+  `https://www.facebook.com/558918060640371`. Sitemap `lastmod` for
+  every canonical page is 2027-01-02. This is not a ranking promise.
 - Recurring SEO editorial work is orchestrated from the private sibling
   repository. After the website diff passes validation and safety review,
   commit it directly to local `main` and push `origin main` without

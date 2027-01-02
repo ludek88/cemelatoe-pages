@@ -1,6 +1,6 @@
 # Camela Toe Website Deployment
 
-Last reviewed: 2026-11-28
+Last reviewed: 2027-01-02
 
 ## Project Boundary
 
@@ -62,7 +62,11 @@ Open `http://127.0.0.1:9876/`.
 The validator discovers all indexable `index.html` pages and checks unique
 metadata, self-canonical URLs, Open Graph data, JSON-LD, internal links, image
 dimensions, exact sitemap coverage, robots rules, a real 404 page, and
-`pages.dev` noindex protection.
+`pages.dev` noindex protection. As of 2027-01-02 it also checks title
+length of 50–60 characters, description length of 140–155 characters,
+guide-cluster cross-links, one visible homepage `camelatoe` mention, and
+that the Facebook href stays
+`https://www.facebook.com/558918060640371`.
 
 ## Manual Cloudflare Deployment
 

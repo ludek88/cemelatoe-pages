@@ -73,7 +73,10 @@ The validator discovers every `index.html` page that explicitly allows
 indexing, then checks unique titles and descriptions, self-referencing
 canonicals, robots directives, Open Graph URLs, valid JSON-LD, internal links,
 image dimensions, the sitemap, the real 404 page, and `pages.dev` index
-protection. Add each new indexable page to the sitemap; CI fails if the sitemap
+protection. As of 2027-01-02 it also checks title length of 50–60
+characters, description length of 140–155 characters, guide-cluster
+cross-links, one visible homepage `camelatoe` mention, and the unchanged
+Facebook href. Add each new indexable page to the sitemap; CI fails if the sitemap
 and discovered pages differ.
 
 ## Deployment

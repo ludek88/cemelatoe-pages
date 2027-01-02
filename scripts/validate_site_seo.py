@@ -39,7 +39,7 @@ CAMELA_PERSON = {
     "@type": "Person",
     "@id": CAMELA_ID,
     "name": "Camela Toe",
-    "alternateName": ["CamelaToe", "camelatoe"],
+    "alternateName": ["Camela Toe", "CamelaToe", "camelatoe"],
     "description": (
         "A body-positive creator project promoting full-body acceptance, "
         "natural confidence, and personal freedom through glamour, fitness, "
@@ -49,7 +49,18 @@ CAMELA_PERSON = {
     "url": f"{ORIGIN}/",
     "sameAs": OFFICIAL_SAME_AS,
 }
-WEBSITE_ALTERNATE_NAMES = ["Camela Toe Official", "CamelaToe", "camelatoe"]
+WEBSITE_ALTERNATE_NAMES = ["Camela Toe", "Camela Toe Official", "CamelaToe", "camelatoe"]
+GUIDE_CLUSTER_ROUTES = (
+    "/camel-toe/",
+    "/camel-toe/leggings/",
+    "/camel-toe/swimwear/",
+    "/camel-toe/jeans/",
+    "/camel-toe/how-to-prevent/",
+)
+TITLE_MIN_LENGTH = 50
+TITLE_MAX_LENGTH = 60
+DESCRIPTION_MIN_LENGTH = 140
+DESCRIPTION_MAX_LENGTH = 155
 OFFICIAL_LINKS_SNIPPETS = (
     "camelatoe.com is Camela Toe\u2019s official website",
     "Instagram @cemelatoe",
@@ -536,6 +547,8 @@ def entity_contract_errors_for_pages(pages: dict[str, str]) -> list[str]:
     for snippet in OFFICIAL_LINKS_SNIPPETS:
         if snippet not in visible:
             errors.append(f"/: official-links line is missing {snippet!r}")
+    if not re.search(r"(?<![\w./])camelatoe(?!\.com)", visible):
+        errors.append("/: homepage needs one visible camelatoe mention outside the domain")
     for url in OFFICIAL_SAME_AS:
         if f'href="{url}"' not in homepage:
             errors.append(f"/: official profile href must stay {url}")
@@ -563,6 +576,11 @@ def facebook_markup_errors(html_by_label: dict[str, str] | None = None) -> list[
     homepage = html_by_label.get("site/index.html")
     if homepage is None or f'href="{FACEBOOK_PROFILE_URL}"' not in homepage:
         errors.append(f"site/index.html: Facebook href must stay {FACEBOOK_PROFILE_URL}")
+    elif homepage.count(f'href="{FACEBOOK_PROFILE_URL}"') != 1:
+        errors.append(
+            "site/index.html: Facebook button href must stay "
+            f"{FACEBOOK_PROFILE_URL} exactly once"
+        )
     for label, html in sorted(html_by_label.items()):
         for url in FACEBOOK_URL_RE.findall(html):
             if url != FACEBOOK_PROFILE_URL:
@@ -596,14 +614,26 @@ def validate(indexable: dict[str, Path] | None = None) -> list[str]:
 
         if parser.lang != "en":
             errors.append(f"{label}: expected html lang=en")
-        if not parser.title or len(parser.title) > 65:
-            errors.append(f"{label}: title is missing or longer than 65 characters")
+        if (
+            not parser.title
+            or not TITLE_MIN_LENGTH <= len(parser.title) <= TITLE_MAX_LENGTH
+        ):
+            errors.append(
+                f"{label}: title is missing or outside {TITLE_MIN_LENGTH}-{TITLE_MAX_LENGTH} characters"
+            )
         elif parser.title in titles:
             errors.append(f"{label}: duplicate title also used by {titles[parser.title]}")
         else:
             titles[parser.title] = str(label)
-        if len(parser.descriptions) != 1 or not 80 <= len(parser.descriptions[0]) <= 180:
-            errors.append(f"{label}: needs one description of 80-180 characters")
+        if (
+            len(parser.descriptions) != 1
+            or not DESCRIPTION_MIN_LENGTH
+            <= len(parser.descriptions[0])
+            <= DESCRIPTION_MAX_LENGTH
+        ):
+            errors.append(
+                f"{label}: needs one description of {DESCRIPTION_MIN_LENGTH}-{DESCRIPTION_MAX_LENGTH} characters"
+            )
         elif parser.descriptions[0] in descriptions:
             errors.append(f"{label}: duplicate description also used by {descriptions[parser.descriptions[0]]}")
         else:
@@ -681,6 +711,14 @@ def validate(indexable: dict[str, Path] | None = None) -> list[str]:
         for href in parser.links:
             if not local_target_exists(href):
                 errors.append(f"{label}: broken internal link {href}")
+        if route in GUIDE_CLUSTER_ROUTES or route == "/":
+            for cluster_route in GUIDE_CLUSTER_ROUTES:
+                if cluster_route == route:
+                    continue
+                if f'href="{cluster_route}"' not in html:
+                    errors.append(
+                        f"{label}: missing guide-cluster link to {cluster_route}"
+                    )
         for number, attrs in enumerate(parser.image_attrs, start=1):
             if not (attrs.get("alt") or "").strip():
                 errors.append(f"{label}: image {number} needs useful alt text")
