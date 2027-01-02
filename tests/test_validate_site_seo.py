@@ -217,6 +217,30 @@ class BrandEntityContractTest(unittest.TestCase):
         self.assertTrue(any("camelastoe" in error for error in errors))
         self.assertTrue(all(MODULE.FACEBOOK_PROFILE_URL in error or "camelastoe" in error for error in errors))
 
+    def test_rejects_titles_and_descriptions_outside_the_snippet_range(self) -> None:
+        self.assertEqual(MODULE.TITLE_MIN_LENGTH, 50)
+        self.assertEqual(MODULE.TITLE_MAX_LENGTH, 60)
+        self.assertEqual(MODULE.DESCRIPTION_MIN_LENGTH, 140)
+        self.assertEqual(MODULE.DESCRIPTION_MAX_LENGTH, 155)
+        pages = MODULE.discover_indexable_pages()
+        for route, path in pages.items():
+            parser = MODULE.PageParser()
+            parser.feed(path.read_text(encoding="utf-8"))
+            self.assertGreaterEqual(len(parser.title), 50, route)
+            self.assertLessEqual(len(parser.title), 60, route)
+            self.assertGreaterEqual(len(parser.descriptions[0]), 140, route)
+            self.assertLessEqual(len(parser.descriptions[0]), 155, route)
+
+    def test_guide_cluster_pages_link_to_each_other(self) -> None:
+        pages = indexable_html()
+        sources = ("/",) + MODULE.GUIDE_CLUSTER_ROUTES
+        for route in sources:
+            html = pages[route]
+            for cluster_route in MODULE.GUIDE_CLUSTER_ROUTES:
+                if cluster_route == route:
+                    continue
+                self.assertIn(f'href="{cluster_route}"', html, f"{route} -> {cluster_route}")
+
 
 class SwimwearGuideContractTest(unittest.TestCase):
     """The swimwear guide follows the same indexable-page contract as the others."""
@@ -235,14 +259,17 @@ class SwimwearGuideContractTest(unittest.TestCase):
         self.assertIn("/camel-toe/swimwear/", self.pages)
 
     def test_title_description_and_canonical(self) -> None:
+        self.assertGreaterEqual(len(self.parser.title), 50)
         self.assertLessEqual(len(self.parser.title), 60)
-        self.assertIn("Swimwear", self.parser.title)
+        self.assertTrue(self.parser.title.endswith("| Camela Toe"))
+        self.assertIn("Swimsuit", self.parser.title)
         self.assertIn("Bikini", self.parser.title)
         description = self.parser.descriptions[0]
         self.assertGreaterEqual(len(description), 140)
-        self.assertLessEqual(len(description), 165)
+        self.assertLessEqual(len(description), 155)
         self.assertIn("swimsuits", description)
         self.assertIn("bikinis", description)
+        self.assertIn("bathing suit", description)
         self.assertEqual(
             self.parser.canonicals,
             ["https://camelatoe.com/camel-toe/swimwear/"],
@@ -263,7 +290,8 @@ class SwimwearGuideContractTest(unittest.TestCase):
         self.assertEqual(len(articles), 1)
         self.assertEqual(articles[0]["publisher"], MODULE.CAMELA_PERSON)
         self.assertEqual(articles[0]["isPartOf"], {"@id": MODULE.WEBSITE_ID})
-        self.assertEqual(articles[0]["dateModified"], "2026-12-26")
+        self.assertEqual(articles[0]["dateModified"], "2027-01-02")
+        self.assertIn("Updated January 2, 2027", self.html)
         self.assertEqual(MODULE.faq_text_gaps(self.html), [])
         questions = [node.get("name") for node in nodes if "Question" in MODULE.node_types(node)]
         self.assertGreaterEqual(len(questions), 3)
@@ -280,8 +308,13 @@ class SwimwearGuideContractTest(unittest.TestCase):
         self.assertIn('href="/camel-toe/swimwear/"', self.pages["/camel-toe/"])
         self.assertIn('href="/camel-toe/jeans/"', self.html)
         self.assertIn('href="/camel-toe/how-to-prevent/"', self.html)
+        self.assertIn("yoga pants", MODULE.visible_text(self.html).lower())
+        self.assertIn("bathing suit", MODULE.visible_text(self.html).lower())
         self.assertIn('href="/camel-toe/how-to-prevent/"', self.pages["/"])
         self.assertIn('href="/camel-toe/how-to-prevent/"', self.pages["/camel-toe/"])
+        self.assertIn('id="guides"', self.pages["/"])
+        homepage_guides = self.pages["/"].split('id="guides"', 1)[1]
+        self.assertIn('href="/camel-toe/how-to-prevent/"', homepage_guides)
         diagrams = [
             attrs
             for attrs in self.parser.image_attrs
@@ -310,13 +343,13 @@ class SwimwearGuideContractTest(unittest.TestCase):
         self.assertEqual(
             lastmods,
             {
-                "https://camelatoe.com/": "2026-12-26",
-                "https://camelatoe.com/camel-toe/": "2026-12-26",
-                "https://camelatoe.com/camel-toe/meaning/": "2026-12-26",
-                "https://camelatoe.com/camel-toe/leggings/": "2026-12-26",
-                "https://camelatoe.com/camel-toe/swimwear/": "2026-12-26",
-                "https://camelatoe.com/camel-toe/jeans/": "2026-12-26",
-                "https://camelatoe.com/camel-toe/how-to-prevent/": "2026-12-26",
+                "https://camelatoe.com/": "2027-01-02",
+                "https://camelatoe.com/camel-toe/": "2027-01-02",
+                "https://camelatoe.com/camel-toe/meaning/": "2027-01-02",
+                "https://camelatoe.com/camel-toe/leggings/": "2027-01-02",
+                "https://camelatoe.com/camel-toe/swimwear/": "2027-01-02",
+                "https://camelatoe.com/camel-toe/jeans/": "2027-01-02",
+                "https://camelatoe.com/camel-toe/how-to-prevent/": "2027-01-02",
             },
         )
 
@@ -325,9 +358,10 @@ class SwimwearGuideContractTest(unittest.TestCase):
             "/": "Camela Toe | Body-Positive Fashion and Creator Content",
             "/camel-toe/": "Camel Toe Guide: Fit, Swimwear and Meaning | Camela Toe",
             "/camel-toe/meaning/": "Camel Toe Meaning: What Does It Mean? | Camela Toe",
-            "/camel-toe/leggings/": "Camel Toe Leggings: Seams, Gussets, and Fit | Camela Toe",
-            "/camel-toe/swimwear/": "Camel Toe in Swimwear: Bikini Fit Guide | Camela Toe",
-            "/camel-toe/jeans/": "Camel Toe Jeans: Rise, Fly Seam, and Denim Fit | Camela Toe",
+            "/camel-toe/leggings/": "Camel Toe Leggings and Yoga Pants Fit | Camela Toe",
+            "/camel-toe/swimwear/": "Camel Toe Swimsuit and Bikini Fit Guide | Camela Toe",
+            "/camel-toe/jeans/": "Camel Toe Jeans: Rise, Fly Seam, Denim | Camela Toe",
+            "/camel-toe/how-to-prevent/": "How to Prevent Camel Toe: Fit, Fabric, Seams | Camela Toe",
         }
         for route, title in expected.items():
             parser = MODULE.PageParser()
@@ -348,13 +382,16 @@ class LeggingsGuideContractTest(unittest.TestCase):
         self.parser.feed(self.html)
 
     def test_title_description_and_canonical(self) -> None:
+        self.assertGreaterEqual(len(self.parser.title), 50)
         self.assertLessEqual(len(self.parser.title), 60)
         self.assertTrue(self.parser.title.endswith("| Camela Toe"))
         self.assertIn("Camel Toe Leggings", self.parser.title)
+        self.assertIn("Yoga Pants", self.parser.title)
         description = self.parser.descriptions[0]
         self.assertGreaterEqual(len(description), 140)
-        self.assertLessEqual(len(description), 165)
+        self.assertLessEqual(len(description), 155)
         self.assertTrue(description.lower().startswith("camel toe leggings"))
+        self.assertIn("yoga pants", description)
         self.assertIn("squat", description)
         self.assertEqual(
             self.parser.canonicals,
@@ -378,8 +415,8 @@ class LeggingsGuideContractTest(unittest.TestCase):
         self.assertEqual(articles[0]["publisher"], MODULE.CAMELA_PERSON)
         self.assertEqual(articles[0]["isPartOf"], {"@id": MODULE.WEBSITE_ID})
         self.assertEqual(articles[0]["datePublished"], "2026-07-23")
-        self.assertEqual(articles[0]["dateModified"], "2026-12-26")
-        self.assertIn("Updated December 26, 2026", self.html)
+        self.assertEqual(articles[0]["dateModified"], "2027-01-02")
+        self.assertIn("Updated January 2, 2027", self.html)
         self.assertEqual(MODULE.faq_text_gaps(self.html), [])
         questions = [node.get("name") for node in nodes if "Question" in MODULE.node_types(node)]
         self.assertEqual(
@@ -404,6 +441,7 @@ class LeggingsGuideContractTest(unittest.TestCase):
             self.assertIn('href="/camel-toe/leggings/', self.pages[route])
         self.assertIn('href="/camel-toe/jeans/"', self.html)
         self.assertIn('href="/camel-toe/how-to-prevent/"', self.html)
+        self.assertIn("yoga pants", MODULE.visible_text(self.html).lower())
         self.assertIn('id="about"', self.pages["/"])
         diagrams = [
             attrs
@@ -453,17 +491,19 @@ class JeansGuideContractTest(unittest.TestCase):
         self.assertIn("/camel-toe/jeans/", self.pages)
 
     def test_title_description_and_canonical(self) -> None:
+        self.assertGreaterEqual(len(self.parser.title), 50)
         self.assertLessEqual(len(self.parser.title), 60)
         self.assertTrue(self.parser.title.endswith("| Camela Toe"))
         self.assertIn("Jeans", self.parser.title)
         self.assertIn("Rise", self.parser.title)
         self.assertIn("Fly Seam", self.parser.title)
+        self.assertIn("Denim", self.parser.title)
         description = self.parser.descriptions[0]
         self.assertGreaterEqual(len(description), 140)
-        self.assertLessEqual(len(description), 165)
+        self.assertLessEqual(len(description), 155)
         self.assertTrue(description.lower().startswith("camel toe in jeans"))
+        self.assertIn("denim", description)
         self.assertIn("shorts", description)
-        self.assertIn("trousers", description)
         self.assertEqual(
             self.parser.canonicals,
             ["https://camelatoe.com/camel-toe/jeans/"],
@@ -494,8 +534,8 @@ class JeansGuideContractTest(unittest.TestCase):
         self.assertEqual(articles[0]["isPartOf"], {"@id": MODULE.WEBSITE_ID})
         self.assertEqual(articles[0]["author"]["name"], "Camela Toe Editorial")
         self.assertEqual(articles[0]["datePublished"], "2026-12-19")
-        self.assertEqual(articles[0]["dateModified"], "2026-12-26")
-        self.assertIn("Updated December 26, 2026", self.html)
+        self.assertEqual(articles[0]["dateModified"], "2027-01-02")
+        self.assertIn("Updated January 2, 2027", self.html)
         self.assertEqual(MODULE.faq_text_gaps(self.html), [])
         questions = [node.get("name") for node in nodes if "Question" in MODULE.node_types(node)]
         self.assertEqual(
@@ -528,6 +568,7 @@ class JeansGuideContractTest(unittest.TestCase):
         ):
             self.assertIn('href="/camel-toe/jeans/"', self.pages[route])
         self.assertIn('href="/camel-toe/how-to-prevent/"', self.html)
+        self.assertIn("denim", MODULE.visible_text(self.html).lower())
         diagrams = [
             attrs
             for attrs in self.parser.image_attrs
@@ -565,8 +606,11 @@ class JeansGuideContractTest(unittest.TestCase):
     def test_hub_points_to_the_jeans_guide(self) -> None:
         hub = self.pages["/camel-toe/"]
         self.assertIn('href="/camel-toe/jeans/"', hub)
-        self.assertIn("Updated December 26, 2026", hub)
+        self.assertIn("Updated January 2, 2027", hub)
         self.assertIn('href="/camel-toe/how-to-prevent/"', hub)
+        self.assertIn('href="/camel-toe/leggings/"', hub)
+        self.assertIn('href="/camel-toe/swimwear/"', hub)
+        self.assertIn('href="/camel-toe/jeans/"', hub)
         documents = MODULE.json_ld_documents(hub)
         articles = [
             node
@@ -574,7 +618,7 @@ class JeansGuideContractTest(unittest.TestCase):
             for node in MODULE.structured_data_nodes(document)
             if "Article" in MODULE.node_types(node)
         ]
-        self.assertEqual(articles[0]["dateModified"], "2026-12-26")
+        self.assertEqual(articles[0]["dateModified"], "2027-01-02")
 
 
 class HowToPreventGuideContractTest(unittest.TestCase):
@@ -599,7 +643,7 @@ class HowToPreventGuideContractTest(unittest.TestCase):
         self.assertIn("How to Prevent Camel Toe", self.parser.title)
         description = self.parser.descriptions[0]
         self.assertGreaterEqual(len(description), 140)
-        self.assertLessEqual(len(description), 158)
+        self.assertLessEqual(len(description), 155)
         self.assertTrue(description.lower().startswith("how to prevent camel toe"))
         self.assertIn("gussets", description)
         self.assertIn("rise", description)
@@ -638,8 +682,8 @@ class HowToPreventGuideContractTest(unittest.TestCase):
         self.assertEqual(articles[0]["isPartOf"], {"@id": MODULE.WEBSITE_ID})
         self.assertEqual(articles[0]["author"]["name"], "Camela Toe Editorial")
         self.assertEqual(articles[0]["datePublished"], "2026-12-26")
-        self.assertEqual(articles[0]["dateModified"], "2026-12-26")
-        self.assertIn("Updated December 26, 2026", self.html)
+        self.assertEqual(articles[0]["dateModified"], "2027-01-02")
+        self.assertIn("Updated January 2, 2027", self.html)
         self.assertEqual(MODULE.faq_text_gaps(self.html), [])
         questions = [node.get("name") for node in nodes if "Question" in MODULE.node_types(node)]
         self.assertEqual(
@@ -728,9 +772,20 @@ class HowToPreventGuideContractTest(unittest.TestCase):
         homepage = self.pages["/"]
         visible = MODULE.visible_text(homepage)
         self.assertIn("CamelaToe", visible)
+        self.assertIn("camelatoe", visible)
+        self.assertRegex(visible, r"(?<![\w./])camelatoe(?!\.com)")
         for snippet in MODULE.OFFICIAL_LINKS_SNIPPETS:
             self.assertIn(snippet, visible)
+        self.assertEqual(homepage.count('href="https://www.facebook.com/558918060640371"'), 1)
         self.assertIn('href="https://www.facebook.com/558918060640371"', homepage)
+        self.assertEqual(
+            MODULE.CAMELA_PERSON["alternateName"],
+            ["Camela Toe", "CamelaToe", "camelatoe"],
+        )
+        self.assertEqual(
+            MODULE.WEBSITE_ALTERNATE_NAMES,
+            ["Camela Toe", "Camela Toe Official", "CamelaToe", "camelatoe"],
+        )
         self.assertIn('href="https://www.instagram.com/cemelatoe/"', homepage)
         self.assertIn('href="https://www.fanvue.com/camela_toe"', homepage)
         self.assertIn('href="https://t.me/camela_toe"', homepage)
